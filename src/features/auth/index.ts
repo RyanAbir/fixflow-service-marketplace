@@ -1,1 +1,2 @@
-export * from "./server/auth";
+export * from "./schema";
+export * from "./types";

@@ -4,6 +4,7 @@ import { BookingStatus, Prisma } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { prisma } from "@/db/prisma";
 import { requireRole } from "@/features/auth/server/auth";
+import { offerBookingToNextProvider } from "@/features/dispatch";
 import { createBookingSchema } from "./schema";
 import type { BookingActionState } from "./types";
 
@@ -187,6 +188,15 @@ export async function createBookingAction(_: BookingActionState, formData: FormD
       success: false,
       message: GENERIC_BOOKING_ERROR,
     };
+  }
+
+  const dispatchResult = await offerBookingToNextProvider(bookingId);
+
+  if (!dispatchResult.success) {
+    console.error("Booking created but initial dispatch did not complete.", {
+      bookingId,
+      dispatchResult,
+    });
   }
 
   redirect(`/customer/bookings/${bookingId}`);

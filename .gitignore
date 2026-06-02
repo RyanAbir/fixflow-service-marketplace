@@ -5,6 +5,7 @@ out/
 npm-debug.log*
 .env
 .env.*
+!.env.example
 coverage/
 .vscode/
 

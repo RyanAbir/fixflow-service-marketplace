@@ -14,16 +14,24 @@ function getEnv(name: "NEXT_PUBLIC_SUPABASE_URL" | "NEXT_PUBLIC_SUPABASE_ANON_KE
 export function createClient() {
   const cookieStore = cookies();
 
+  function trySetCookie(name: string, value: string, options: CookieOptionsWithName) {
+    try {
+      cookieStore.set({ name, value, ...options });
+    } catch {
+      // Server Components can read cookies but cannot write them.
+    }
+  }
+
   return createServerClient(getEnv("NEXT_PUBLIC_SUPABASE_URL"), getEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
     cookies: {
       get(name: string) {
         return cookieStore.get(name)?.value;
       },
       set(name: string, value: string, options: CookieOptionsWithName) {
-        cookieStore.set({ name, value, ...options });
+        trySetCookie(name, value, options);
       },
       remove(name: string, options: CookieOptionsWithName) {
-        cookieStore.set({ name, value: "", ...options });
+        trySetCookie(name, "", options);
       },
     },
   });

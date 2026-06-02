@@ -5,7 +5,6 @@ import {
   ProviderAvailabilityStatus,
   ProviderStatus,
 } from "@prisma/client";
-import { prisma } from "@/db/prisma";
 import type { EligibleDispatchProvider } from "./types";
 
 type DispatchDbClient = Prisma.TransactionClient | PrismaClient;
@@ -13,33 +12,25 @@ type DispatchDbClient = Prisma.TransactionClient | PrismaClient;
 const ACTIVE_BOOKING_STATUSES = [BookingStatus.ACCEPTED, BookingStatus.ON_THE_WAY, BookingStatus.WORK_STARTED];
 
 export async function findEligibleProvidersForBooking(
-  bookingId: string,
-  db: DispatchDbClient = prisma,
+  input: {
+    bookingId: string;
+    categoryId: string;
+    areaId: string;
+  },
+  db: DispatchDbClient,
 ): Promise<EligibleDispatchProvider[]> {
-  const booking = await db.booking.findUnique({
-    where: { id: bookingId },
-    select: {
-      categoryId: true,
-      areaId: true,
-    },
-  });
-
-  if (!booking) {
-    return [];
-  }
-
   return db.providerProfile.findMany({
     where: {
       status: ProviderStatus.APPROVED,
       availability: ProviderAvailabilityStatus.AVAILABLE,
       serviceCategories: {
         some: {
-          categoryId: booking.categoryId,
+          categoryId: input.categoryId,
         },
       },
       serviceAreas: {
         some: {
-          areaId: booking.areaId,
+          areaId: input.areaId,
         },
       },
       bookings: {
@@ -51,7 +42,7 @@ export async function findEligibleProvidersForBooking(
       },
       jobOffers: {
         none: {
-          bookingId,
+          bookingId: input.bookingId,
         },
       },
     },

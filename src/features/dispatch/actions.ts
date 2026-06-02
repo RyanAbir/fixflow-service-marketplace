@@ -114,6 +114,8 @@ export async function offerBookingToNextProvider(bookingId: string): Promise<Dis
           id: true,
           status: true,
           assignedProviderId: true,
+          categoryId: true,
+          areaId: true,
         },
       });
 
@@ -164,16 +166,23 @@ export async function offerBookingToNextProvider(bookingId: string): Promise<Dis
         };
       }
 
-      const eligibleProviders = await findEligibleProvidersForBooking(bookingId, tx);
+      const eligibleProviders = await findEligibleProvidersForBooking(
+        {
+          bookingId,
+          categoryId: booking.categoryId,
+          areaId: booking.areaId,
+        },
+        tx,
+      );
 
       if (eligibleProviders.length === 0) {
-        return handleNoProviderFound(tx, {
+        return await handleNoProviderFound(tx, {
           bookingId,
           fromStatus: booking.status,
         });
       }
 
-      return createInitialJobOffer(tx, {
+      return await createInitialJobOffer(tx, {
         bookingId,
         provider: eligibleProviders[0],
         fromStatus: booking.status,

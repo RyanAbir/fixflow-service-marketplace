@@ -1,1 +1,1 @@
-export {};
+export { updateProviderAvailabilitySchema, updateProviderProfileSchema } from "./schema";

@@ -13,5 +13,16 @@ export const updateProviderAvailabilitySchema = z.object({
   availability: z.enum(["OFFLINE", "AVAILABLE"]),
 });
 
+export const acceptJobOfferSchema = z.object({
+  jobOfferId: z.string().trim().min(1, "Job offer is required."),
+});
+
+export const rejectJobOfferSchema = z.object({
+  jobOfferId: z.string().trim().min(1, "Job offer is required."),
+  responseNote: z.string().trim().max(500, "Response note must be 500 characters or less.").optional(),
+});
+
 export type UpdateProviderProfileInput = z.infer<typeof updateProviderProfileSchema>;
 export type UpdateProviderAvailabilityInput = z.infer<typeof updateProviderAvailabilitySchema>;
+export type AcceptJobOfferInput = z.infer<typeof acceptJobOfferSchema>;
+export type RejectJobOfferInput = z.infer<typeof rejectJobOfferSchema>;

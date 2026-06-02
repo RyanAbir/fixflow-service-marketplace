@@ -36,6 +36,12 @@ export default async function ProviderDashboardPage() {
           Edit profile
         </Link>
         <Link
+          href="/provider/jobs"
+          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+        >
+          View job offers
+        </Link>
+        <Link
           href="/provider/availability"
           className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
         >

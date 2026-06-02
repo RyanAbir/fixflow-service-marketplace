@@ -1,1 +1,1 @@
-export {};
+export { createBookingSchema } from "./schema";

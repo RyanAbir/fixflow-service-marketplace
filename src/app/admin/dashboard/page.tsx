@@ -1,6 +1,11 @@
 import { logoutAction } from "@/features/auth/server/actions";
+import { requireRole } from "@/features/auth/server/auth";
 
-export default function AdminDashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminDashboardPage() {
+  await requireRole(["ADMIN"]);
+
   return (
     <main className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-10 shadow-sm">
       <h1 className="text-3xl font-semibold text-slate-900">Admin Dashboard</h1>

@@ -1,6 +1,11 @@
 import { logoutAction } from "@/features/auth/server/actions";
+import { requireRole } from "@/features/auth/server/auth";
 
-export default function ProviderDashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ProviderDashboardPage() {
+  await requireRole(["PROVIDER"]);
+
   return (
     <main className="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-10 shadow-sm">
       <h1 className="text-3xl font-semibold text-slate-900">Provider Dashboard</h1>

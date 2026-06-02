@@ -8,9 +8,9 @@ function isProtectedPath(pathname: string) {
 }
 
 export async function middleware(request: NextRequest) {
-  const { response, session } = await updateSession(request);
+  const { response, user } = await updateSession(request);
 
-  if (isProtectedPath(request.nextUrl.pathname) && !session) {
+  if (isProtectedPath(request.nextUrl.pathname) && !user) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.searchParams.set("next", request.nextUrl.pathname);

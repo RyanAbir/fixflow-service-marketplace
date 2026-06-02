@@ -4,7 +4,8 @@ import { findEligibleProvidersForBooking } from "./queries";
 import type { DispatchOfferResult, EligibleDispatchProvider } from "./types";
 
 const INITIAL_DISPATCHABLE_STATUSES: BookingStatus[] = [BookingStatus.SEARCHING_PROVIDER];
-const DISPATCH_EXPIRY_WINDOW_MS = 60 * 1000;
+const OFFER_EXPIRY_SECONDS = 180;
+const DISPATCH_EXPIRY_WINDOW_MS = OFFER_EXPIRY_SECONDS * 1000;
 
 function buildDispatchExpiryDate() {
   return new Date(Date.now() + DISPATCH_EXPIRY_WINDOW_MS);
